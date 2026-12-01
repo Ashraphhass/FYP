@@ -2,15 +2,7 @@
 
 This project monitors transformer anti-vandalism and theft protection systems.
 
-## Open in VS Code
 
-Open this folder:
-
-```text
-C:\Users\ASHRAF\OneDrive\Desktop\GALANTA PROJECTS\transformer-protection-dashboard
-```
-
-In VS Code, use **File > Open Folder** and select `transformer-protection-dashboard`.
 
 ## Open the dashboard
 
@@ -47,9 +39,7 @@ The default Blantyre demonstration locations are:
 - TX-003: Chileka Feeder (`-15.6792, 34.9741`)
 - TX-004: Queen Elizabeth Central Hospital (`-15.7936, 35.0063`)
 
-Use the Malawi locations selector in the left sidebar to filter the dashboard by Northern, Central, or Southern Region and then by district. The transformer selector in the sensor panel is filtered to the selected area and is the transformer target used by Maintenance mode.
 
-When a transformer is selected, the Live telemetry panel reads its ESP32-compatible fields from Firebase: `pirMotion`, `earthWireIntact`, `buzzerActive`, `vibrationG`, `tiltDegrees`, and `gsmSignalDbm`. The dashboard derives alert states using the same vibration and tilt thresholds as the ESP32 example.
 
 ## ESP32 setup
 
@@ -66,6 +56,3 @@ The ESP32 publishes sensor values to `/transformers/TX-001` and alarm events to 
 
 Select a transformer and click **Maintenance mode**. The dashboard writes a command to `/commands/<ID>`. The ESP32 keeps recording sensor values but suppresses buzzer and alarm output while maintenance mode is active.
 
-## Important security step
-
-The active rules in `database.demo.rules.json` are for a short prototype demonstration. Anyone with the database URL can write telemetry, create alarms, or change maintenance commands, including disabling local alarm output on an ESP32 that obeys those commands. Do not use this mode on a transformer protection installation. The rules and updated website must be deployed. The updated example sketch only needs uploading if you choose to use that sketch; existing firmware may work after the rules change if it continues sending database requests. See [docs/FIREBASE_SETUP.md](./docs/FIREBASE_SETUP.md) for the exact steps.
